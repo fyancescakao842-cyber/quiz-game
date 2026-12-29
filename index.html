@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>互動問答挑戰</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif; }
+    body {
+      margin: 0; padding: 16px; background: var(--bg); color: var(--text);
+      display: flex; justify-content: center; align-items: center; min-height: 100vh;
+    }
+    .card {
+      background: var(--card); width: 100%; max-width: 480px;
+      border-radius: 16px; padding: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+    h1, h2 { margin-top: 0; text-align: center; }
+    .subtitle { color: var(--muted); text-align: center; font-size: 14px; margin-bottom: 20px; }
+    input[type="text"] {
+      width: 100%; padding: 14px; font-size: 16px; border: 2px solid #d1d5db;
+      border-radius: 10px; outline: none; transition: border-color 0.2s;
+    }
+    input[type="text"]:focus { border-color: var(--primary); }
+    button {
+      width: 100%; padding: 14px; margin-top: 16px; font-size: 16px; font-weight: bold;
+      color: #fff; background: var(--primary); border: none; border-radius: 10px; cursor: pointer;
+    }
+    button:hover { background: var(--primary-hover); }
+    button:disabled { background: #9ca3af; cursor: not-allowed; }
+    .option-btn {
+      background: #f9fafb; color: var(--text); border: 2px solid #e5e7eb;
+      margin-top: 10px; text-align: left; font-weight: 500;
+    }
+    .option-btn:hover { background: #eef2ff; border-color: var(--primary); }
+    .progress { font-size: 13px; color: var(--muted); text-align: right; margin-bottom: 8px; }
+    .tip {
+      background: #fef3c7; color: #92400e; padding: 10px 12px; border-radius: 8px;
+      font-size: 13px; margin-top: 10px; line-height: 1.5;
+    }
+    .hidden { display: none; }
+    .score-box { text-align: center; font-size: 42px; font-weight: 800; color: var(--primary); margin: 16px 0; }
+    .error { color: var(--danger); font-size: 13px; margin-top: 8px; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 登入畫面 -->
+  <div id="view-start" class="card">
+    <h1>🎉 現場互動挑戰</h1>
+    <p class="subtitle">輸入你的暱稱，看看誰是今天的第一名！</p>
+    <input type="text" id="player-name" placeholder="請輸入你的名字或暱稱" maxlength="15" />
+    <div id="start-error" class="error hidden">請先輸入名字再開始喔！</div>
+    <button onclick="startGame()">開始挑戰</button>
+  </div>
+
+  <!-- 2. 答題畫面 -->
+  <div id="view-quiz" class="card hidden">
+    <div class="progress" id="progress-text">第 1 / 3 題</div>
+    <h2 id="question-text" style="text-align:left; font-size:20px; line-height:1.4;"></h2>
+
+    <!-- 選擇題區塊 -->
+    <div id="options-container" class="hidden"></div>
+
+    <!-- 填空題（手寫輸入法）區塊 -->
+    <div id="fill-container" class="hidden">
+      <input type="text" id="fill-input" placeholder="請在此輸入答案..." autocomplete="off" />
+      <div class="tip">
+        ✍️ <strong>手寫提示：</strong>點擊上方輸入框後，可切換手機鍵盤的「手寫輸入法」寫出答案。
+      </div>
+      <button onclick="submitFill()">送出答案</button>
+    </div>
+  </div>
+
+  <!-- 3. 結算畫面 -->
+  <div id="view-result" class="card hidden">
+    <h1>🏆 挑戰完成！</h1>
+    <p class="subtitle" id="result-name"></p>
+    <div class="score-box" id="result-score">0 分</div>
+    <p class="subtitle" id="result-time"></p>
+    <p id="upload-status" style="text-align:center; font-size:14px; color:var(--muted);">成績上傳中...</p>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. 請替換成你的 Firebase Realtime Database 網址（結尾不要加斜線）
+    // ==========================================
+    const FIREBASE_URL = "https://quiz-game-test-89cc8-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+    // ==========================================
+    // 2. 題庫設定（可自由增減題目）
+    // type: "choice" (選擇題) 或 "fill" (填空題)
+    // points: 該題分數
+    // ==========================================
+    const QUESTIONS = [
+      {
+        type: "choice",
+        question: "台灣最高的山是哪一座？",
+        options: ["雪山", "玉山", "阿里山", "合歡山"],
+        answer: 1, // 正確選項的索引（從 0 開始，1 代表玉山）
+        points: 20
+      },
+      {
+        type: "fill",
+        question: "【手寫填空】請寫出台灣的首都城市名稱（兩個字）：",
+        // 可設定多個同義答案，比對時會自動忽略大小寫與前後空白
+        acceptedAnswers: ["台北", "臺北"],
+        points: 30
+      },
+      {
+        type: "fill",
+        question: "【手寫填空】「一舉兩得」的下一個常見成語接龍，請寫出包含「得」字的成語（範例）：得心應手，那「心」開頭的成語你想寫？",
+        acceptedAnswers: ["心想事成", "心領神會", "心平氣和", "心花怒放", "心安理得"],
+        points: 50
+      }
+    ];
+
+    // 遊戲狀態
+    let playerName = "";
+    let currentIndex = 0;
+    let totalScore = 0;
+    let startTime = 0;
+
+    function startGame() {
+      const input = document.getElementById("player-name").value.trim();
+      if (!input) {
+        document.getElementById("start-error").classList.remove("hidden");
+        return;
+      }
+      playerName = input;
+      currentIndex = 0;
+      totalScore = 0;
+      startTime = Date.now();
+
+      document.getElementById("view-start").classList.add("hidden");
+      document.getElementById("view-quiz").classList.remove("hidden");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIndex];
+      document.getElementById("progress-text").textContent = `第 ${currentIndex + 1} / ${QUESTIONS.length} 題（${q.points} 分）`;
+      document.getElementById("question-text").textContent = q.question;
+
+      const optContainer = document.getElementById("options-container");
+      const fillContainer = document.getElementById("fill-container");
+
+      if (q.type === "choice") {
+        optContainer.classList.remove("hidden");
+        fillContainer.classList.add("hidden");
+        optContainer.innerHTML = "";
+        q.options.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.className = "option-btn";
+          btn.textContent = opt;
+          btn.onclick = () => submitChoice(idx);
+          optContainer.appendChild(btn);
+        });
+      } else {
+        optContainer.classList.add("hidden");
+        fillContainer.classList.remove("hidden");
+        document.getElementById("fill-input").value = "";
+      }
+    }
+
+    function submitChoice(selectedIndex) {
+      const q = QUESTIONS[currentIndex];
+      if (selectedIndex === q.answer) {
+        totalScore += q.points;
+      }
+      nextStep();
+    }
+
+    function submitFill() {
+      const q = QUESTIONS[currentIndex];
+      const userAns = document.getElementById("fill-input").value.trim().toLowerCase();
+      const normalizedAnswers = q.acceptedAnswers.map(a => a.trim().toLowerCase());
+      if (normalizedAnswers.includes(userAns)) {
+        totalScore += q.points;
+      }
+      nextStep();
+    }
+
+    function nextStep() {
+      currentIndex++;
+      if (currentIndex < QUESTIONS.length) {
+        renderQuestion();
+      } else {
+        finishGame();
+      }
+    }
+
+    async function finishGame() {
+      const durationMs = Date.now() - startTime;
+      const durationSec = (durationMs / 1000).toFixed(1);
+
+      document.getElementById("view-quiz").classList.add("hidden");
+      document.getElementById("view-result").classList.remove("hidden");
+      document.getElementById("result-name").textContent = `參加者：${playerName}`;
+      document.getElementById("result-score").textContent = `${totalScore} 分`;
+      document.getElementById("result-time").textContent = `作答時間：${durationSec} 秒`;
+
+      const statusEl = document.getElementById("upload-status");
+      try {
+        // 使用 REST API POST 寫入，避免 80 人以上長連線爆量
+        const res = await fetch(`${FIREBASE_URL}/scores.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: playerName,
+            score: totalScore,
+            durationMs: durationMs,
+            createdAt: Date.now()
+          })
+        });
+        if (!res.ok) throw new Error("Upload failed");
+        statusEl.textContent = "✅ 成績已成功送出！請看大螢幕公布名次";
+        statusEl.style.color = "var(--success)";
+      } catch (err) {
+        statusEl.textContent = "⚠️ 成績送出失敗，請確認網路連線或請工作人員協助";
+        statusEl.style.color = "var(--danger)";
+        console.error(err);
+      }
+    }
+  </script>
+</body>
+</html>
