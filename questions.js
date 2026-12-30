@@ -69,69 +69,70 @@ const QUESTIONS_ZH = [
 
 // 英文版題庫 (English Questions)
 const QUESTIONS_EN = [
- {
+ const englishQuestions = [
+  {
     type: "choice",
-    question: "Q1: Which word is spelled CORRECTLY?",
-    options: ["Recieve", "Receive", "Receve", "Recive"],
+    question: "Q1: What color is a ripe banana?",
+    options: ["Blue", "Yellow", "Purple", "Black"],
     answer: 1, // 0=A, 1=B, 2=C, 3=D
     points: 10
   },
   {
     type: "choice",
-    question: "Q2: Which of the following words has a silent 'k'?",
-    options: ["King", "Keep", "Knife", "Kind"],
+    question: "Q2: How many legs does a spider have?",
+    options: ["4", "6", "8", "10"],
     answer: 2, // 0=A, 1=B, 2=C, 3=D
     points: 10
   },
   {
     type: "choice",
-    question: "Q3: What is the sound a sheep makes in English?",
-    options: ["Moo", "Baa", "Oink", "Quack"],
+    question: "Q3: Which one is a fruit?",
+    options: ["Carrot", "Apple", "Potato", "Onion"],
     answer: 1, // 0=A, 1=B, 2=C, 3=D
     points: 10
   },
   {
     type: "choice",
-    question: "Q4: Which word is the opposite of 'Early'?",
-    options: ["Fast", "Late", "Soon", "Slow"],
+    question: "Q4: What is the opposite of 'Hot'?",
+    options: ["Warm", "Cold", "Fast", "Big"],
     answer: 1, // 0=A, 1=B, 2=C, 3=D
     points: 10
   },
   {
     type: "choice",
-    question: "Q5: Which word sounds the same as 'Sun'?",
-    options: ["Soon", "Son", "Sand", "Song"],
-    answer: 1, // 0=A, 1=B, 2=C, 3=D
+    question: "Q5: Which animal says 'Meow'?",
+    options: ["Dog", "Duck", "Cat", "Cow"],
+    answer: 2, // 0=A, 1=B, 2=C, 3=D
     points: 10
   },
   {
     type: "fill",
-    question: "Q6: [Fill in] Riddle: What has keys that can't open locks?",
-    acceptedAnswers: ["piano", "a piano", "keyboard", "a keyboard"],
+    question: "Q6: [Fill in] Write our company's phone number:",
+    acceptedAnswers: ["07-3611989", "073611989","3611989"], // 請記得替換成正確的電話號碼
     points: 10
   },
   {
     type: "fill",
-    question: "Q7: [Fill in] Riddle: What fruit is always in a hurry? (Hint: sounds like 'rush')",
-    acceptedAnswers: ["blueberry", "strawberry"], // 若想更直覺也可改成下方的同音/聯想題
+    question: "Q7: [Fill in] What comes after Monday?",
+    acceptedAnswers: ["tuesday"],
     points: 10
   },
   {
     type: "fill",
-    question: "Q8: [Fill in] Complete the phrase: 'Time flies like an _____.'",
-    acceptedAnswers: ["arrow"],
+    question: "Q8: [Fill in] Opposite of 'Up'?",
+    acceptedAnswers: ["down"],
     points: 10
   },
   {
     type: "fill",
-    question: "Q9: [Fill in] Complete the phrase: 'Better late than _____.'",
-    acceptedAnswers: ["never"],
+    question: "Q9: [Fill in] 10 + 5 = ? (in English word)",
+    acceptedAnswers: ["fifteen", "15"], // 保留阿拉伯數字避免有人沒看清楚
     points: 10
   },
   {
     type: "fill",
-    question: "Q10: [Fill in] Complete the phrase: 'Easy come, easy _____.'",
-    acceptedAnswers: ["go"],
+    question: "Q10: [Fill in] Good night! Have a sweet _____.",
+    acceptedAnswers: ["dream", "dreams"],
     points: 10
   }
 ];
