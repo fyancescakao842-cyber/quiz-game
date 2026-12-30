@@ -69,70 +69,69 @@ const QUESTIONS_ZH = [
 
 // 英文版題庫 (English Questions)
 const QUESTIONS_EN = [
-  {
+ {
     type: "choice",
-    question: "Q1: Which numer did NOT include in FuKwok's phoner number?",
-    options: ["1", "3", "5", "8"],
-    answer: 2,// 0=A, 1=B, 2=C, 3=D
-    points: 10
-  },
-   {
-    type: "choice",
-    question: "Q2: Which is faster?",
-    options: ["hot", "cold"],
-    answer: 0,// 0=A, 1=B
-    points: 10
-  },
-   {
-    type: "choice",
-    question: "Q3: Which numer did NOT include in FuKwok's phoner number?",
-    options: ["1", "3", "5", "8"],
-    answer: 2,// 0=A, 1=B, 2=C, 3=D
-    points: 10
-  },
-   {
-    type: "choice",
-    question: "Q4: Which numer did NOT include in FuKwok's phoner number?",
-    options: ["1", "3", "5", "8"],
-    answer: 2,// 0=A, 1=B, 2=C, 3=D
-    points: 10
-  },
-   {
-    type: "choice",
-    question: "Q5: Which numer did NOT include in FuKwok's phoner number?",
-    options: ["1", "3", "5", "8"],
-    answer: 2,// 0=A, 1=B, 2=C, 3=D
+    question: "Q1: Which word is spelled CORRECTLY?",
+    options: ["Recieve", "Receive", "Receve", "Recive"],
+    answer: 1, // 0=A, 1=B, 2=C, 3=D
     points: 10
   },
   {
-    type: "fill",
-    question: "Q6: [Fill in the blank] What do you call a deer with no eye?",
-    acceptedAnswers: ["No eye deer", "no eye deer","noeyedeer","NOEYEDEER","NO EYE DEER"],
+    type: "choice",
+    question: "Q2: Which of the following words has a silent 'k'?",
+    options: ["King", "Keep", "Knife", "Kind"],
+    answer: 2, // 0=A, 1=B, 2=C, 3=D
     points: 10
   },
-    {
-    type: "fill",
-    question: "Q2: [Fill in the blank] (Replace with your English question)",
-    acceptedAnswers: ["answer1", "answer2"],
+  {
+    type: "choice",
+    question: "Q3: What is the sound a sheep makes in English?",
+    options: ["Moo", "Baa", "Oink", "Quack"],
+    answer: 1, // 0=A, 1=B, 2=C, 3=D
     points: 10
   },
-    {
-    type: "fill",
-    question: "Q2: [Fill in the blank] (Replace with your English question)",
-    acceptedAnswers: ["answer1", "answer2"],
+  {
+    type: "choice",
+    question: "Q4: Which word is the opposite of 'Early'?",
+    options: ["Fast", "Late", "Soon", "Slow"],
+    answer: 1, // 0=A, 1=B, 2=C, 3=D
     points: 10
   },
-    {
-    type: "fill",
-    question: "Q2: [Fill in the blank] (Replace with your English question)",
-    acceptedAnswers: ["answer1", "answer2"],
+  {
+    type: "choice",
+    question: "Q5: Which word sounds the same as 'Sun'?",
+    options: ["Soon", "Son", "Sand", "Song"],
+    answer: 1, // 0=A, 1=B, 2=C, 3=D
     points: 10
   },
   {
     type: "fill",
-    question: "Q2: [Fill in the blank] (Replace with your English question)",
-    acceptedAnswers: ["answer1", "answer2"],
+    question: "Q6: [Fill in] Riddle: What has keys that can't open locks?",
+    acceptedAnswers: ["piano", "a piano", "keyboard", "a keyboard"],
+    points: 10
+  },
+  {
+    type: "fill",
+    question: "Q7: [Fill in] Riddle: What fruit is always in a hurry? (Hint: sounds like 'rush')",
+    acceptedAnswers: ["blueberry", "strawberry"], // 若想更直覺也可改成下方的同音/聯想題
+    points: 10
+  },
+  {
+    type: "fill",
+    question: "Q8: [Fill in] Complete the phrase: 'Time flies like an _____.'",
+    acceptedAnswers: ["arrow"],
+    points: 10
+  },
+  {
+    type: "fill",
+    question: "Q9: [Fill in] Complete the phrase: 'Better late than _____.'",
+    acceptedAnswers: ["never"],
+    points: 10
+  },
+  {
+    type: "fill",
+    question: "Q10: [Fill in] Complete the phrase: 'Easy come, easy _____.'",
+    acceptedAnswers: ["go"],
     points: 10
   }
-  // Add up to Q10...
 ];
