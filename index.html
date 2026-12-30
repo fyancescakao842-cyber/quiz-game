@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>互動問答挑戰</title>
+  <title>互動問答挑戰 / Quiz Challenge</title>
   <style>
     :root {
       --primary: #4f46e5;
@@ -26,6 +26,16 @@
     }
     h1, h2 { margin-top: 0; text-align: center; }
     .subtitle { color: var(--muted); text-align: center; font-size: 14px; margin-bottom: 20px; }
+    .lang-switch {
+      display: flex; gap: 10px; margin-bottom: 20px;
+    }
+    .lang-btn {
+      flex: 1; margin-top: 0; padding: 10px; font-size: 14px;
+      background: #f3f4f6; color: var(--text); border: 2px solid #e5e7eb;
+    }
+    .lang-btn.active {
+      background: #eef2ff; color: var(--primary); border-color: var(--primary);
+    }
     input[type="text"] {
       width: 100%; padding: 14px; font-size: 16px; border: 2px solid #d1d5db;
       border-radius: 10px; outline: none; transition: border-color 0.2s;
@@ -36,32 +46,20 @@
       color: #fff; background: var(--primary); border: none; border-radius: 10px; cursor: pointer;
     }
     button:hover { background: var(--primary-hover); }
-    button:disabled { background: #9ca3af; cursor: not-allowed; }
     .option-btn {
       background: #f9fafb; color: var(--text); border: 2px solid #e5e7eb;
       margin-top: 10px; text-align: left; font-weight: 500;
     }
     .option-btn:hover { background: #eef2ff; border-color: var(--primary); }
     .timer-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      font-size: 14px;
-      color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px; font-size: 14px; color: var(--muted);
     }
     .timer-badge {
-      background: #eef2ff;
-      color: var(--primary);
-      font-weight: 800;
-      padding: 4px 12px;
-      border-radius: 999px;
-      transition: background-color 0.2s, color 0.2s;
+      background: #eef2ff; color: var(--primary); font-weight: 800;
+      padding: 4px 12px; border-radius: 999px;
     }
-    .timer-badge.warning {
-      background: #fee2e2;
-      color: var(--danger);
-    }
+    .timer-badge.warning { background: #fee2e2; color: var(--danger); }
     .hidden { display: none; }
     .score-box { text-align: center; font-size: 42px; font-weight: 800; color: var(--primary); margin: 16px 0; }
     .error { color: var(--danger); font-size: 13px; margin-top: 8px; text-align: center; }
@@ -69,13 +67,17 @@
 </head>
 <body>
 
-  <!-- 1. 登入畫面 -->
+  <!-- 1. 登入與語言選擇畫面 -->
   <div id="view-start" class="card">
-    <h1>🎉 現場互動挑戰</h1>
-    <p class="subtitle">輸入你的暱稱，看看誰是今天的第一名！</p>
+    <div class="lang-switch">
+      <button id="btn-lang-zh" class="lang-btn active" onclick="setLang('zh')">中文</button>
+      <button id="btn-lang-en" class="lang-btn" onclick="setLang('en')">English</button>
+    </div>
+    <h1 id="ui-title">🎉 現場互動挑戰</h1>
+    <p class="subtitle" id="ui-subtitle">輸入你的暱稱，看看誰是今天的第一名！</p>
     <input type="text" id="player-name" placeholder="請輸入你的名字或暱稱" maxlength="15" />
     <div id="start-error" class="error hidden">請先輸入名字再開始喔！</div>
-    <button onclick="startGame()">開始挑戰</button>
+    <button id="ui-start-btn" onclick="startGame()">開始挑戰</button>
   </div>
 
   <!-- 2. 答題畫面 -->
@@ -86,40 +88,78 @@
     </div>
     <h2 id="question-text" style="text-align:left; font-size:20px; line-height:1.4;"></h2>
 
-    <!-- 選擇題區塊 -->
     <div id="options-container" class="hidden"></div>
 
-    <!-- 填空題區塊 -->
     <div id="fill-container" class="hidden">
       <input type="text" id="fill-input" placeholder="請輸入你的答案..." autocomplete="off" />
-      <button onclick="submitFill()">送出答案</button>
+      <button id="ui-submit-btn" onclick="submitFill()">送出答案</button>
     </div>
   </div>
 
   <!-- 3. 結算畫面 -->
   <div id="view-result" class="card hidden">
-    <h1>🏆 挑戰完成！</h1>
+    <h1 id="ui-result-title">🏆 挑戰完成！</h1>
     <p class="subtitle" id="result-name"></p>
-    <div class="score-box" id="result-score">0 分</div>
+    <div class="score-box" id="result-score">0</div>
     <p class="subtitle" id="result-time"></p>
-    <p id="upload-status" style="text-align:center; font-size:14px; color:var(--muted); line-height:1.6;">⏳ 成績上傳中...<br>請稍等 2～3 秒，<strong>先不要關閉網頁喔！</strong></p>
+    <p id="upload-status" style="text-align:center; font-size:14px; color:var(--muted); line-height:1.6;"></p>
   </div>
 
-  <!-- 外部獨立題庫檔（之後改題目只需改 questions.js） -->
   <script src="questions.js"></script>
 
   <script>
     // ==========================================
-    // 1. 請替換成你的 Firebase Realtime Database 網址（結尾不要加斜線）
+    // 1. 請替換成你的 Firebase 網址（結尾不要加斜線）
     // ==========================================
     const FIREBASE_URL = "https://quiz-game-test-89cc8-default-rtdb.asia-southeast1.firebasedatabase.app";
-
-    // ==========================================
-    // 2. 每一題的倒數秒數（目前設定為 10 秒）
-    // ==========================================
     const TIME_LIMIT_SEC = 10;
 
-    // 遊戲狀態
+    // 介面文字字典
+    const I18N = {
+      zh: {
+        title: "🎉 現場互動挑戰",
+        subtitle: "輸入你的暱稱，看看誰是今天的第一名！",
+        namePlaceholder: "請輸入你的名字或暱稱",
+        nameError: "請先輸入名字再開始喔！",
+        startBtn: "開始挑戰",
+        fillPlaceholder: "請輸入你的答案...",
+        submitBtn: "送出答案",
+        resultTitle: "🏆 挑戰完成！",
+        playerLabel: "參加者：",
+        scoreUnit: " 分",
+        timeLabel: "作答時間：",
+        secUnit: " 秒",
+        timeLeft: (s) => `⏱️ 剩餘 ${s} 秒`,
+        progress: (i, t, p) => `第 ${i} / ${t} 題（${p} 分）`,
+        uploading: "⏳ 成績上傳中...<br>請稍等 2～3 秒，<strong>先不要關閉網頁喔！</strong>",
+        uploadSuccess: "✅ 成績已成功送出！請看大螢幕公布名次",
+        uploadFail: "⚠️ 成績送出失敗，請確認網路連線或請工作人員協助",
+        noQuestions: "找不到中文題庫！請確認 questions.js 裡有 QUESTIONS_ZH。"
+      },
+      en: {
+        title: "🎉 Live Quiz Challenge",
+        subtitle: "Enter your name and compete for the Top 10!",
+        namePlaceholder: "Enter your name or nickname",
+        nameError: "Please enter your name first!",
+        startBtn: "Start Quiz",
+        fillPlaceholder: "Type your answer...",
+        submitBtn: "Submit Answer",
+        resultTitle: "🏆 Challenge Complete!",
+        playerLabel: "Player: ",
+        scoreUnit: " pts",
+        timeLabel: "Time taken: ",
+        secUnit: " s",
+        timeLeft: (s) => `⏱️ ${s}s left`,
+        progress: (i, t, p) => `Q ${i} / ${t} (${p} pts)`,
+        uploading: "⏳ Uploading score...<br>Please wait 2–3 seconds, <strong>do not close this page!</strong>",
+        uploadSuccess: "✅ Score submitted! Look at the big screen for the leaderboard.",
+        uploadFail: "⚠️ Failed to upload score. Please check your connection.",
+        noQuestions: "English questions not found! Check QUESTIONS_EN in questions.js."
+      }
+    };
+
+    let currentLang = "zh";
+    let activeQuestions = [];
     let playerName = "";
     let currentIndex = 0;
     let totalScore = 0;
@@ -127,16 +167,35 @@
     let timerId = null;
     let timeLeft = TIME_LIMIT_SEC;
 
+    function setLang(lang) {
+      currentLang = lang;
+      const t = I18N[lang];
+      document.getElementById("btn-lang-zh").classList.toggle("active", lang === "zh");
+      document.getElementById("btn-lang-en").classList.toggle("active", lang === "en");
+      document.getElementById("ui-title").textContent = t.title;
+      document.getElementById("ui-subtitle").textContent = t.subtitle;
+      document.getElementById("player-name").placeholder = t.namePlaceholder;
+      document.getElementById("start-error").textContent = t.nameError;
+      document.getElementById("ui-start-btn").textContent = t.startBtn;
+      document.getElementById("fill-input").placeholder = t.fillPlaceholder;
+      document.getElementById("ui-submit-btn").textContent = t.submitBtn;
+      document.getElementById("ui-result-title").textContent = t.resultTitle;
+    }
+
     function startGame() {
+      const t = I18N[currentLang];
       const input = document.getElementById("player-name").value.trim();
       if (!input) {
         document.getElementById("start-error").classList.remove("hidden");
         return;
       }
 
-      // 防呆：確認 questions.js 有成功載入
-      if (typeof QUESTIONS === "undefined" || !Array.isArray(QUESTIONS) || QUESTIONS.length === 0) {
-        alert("找不到題庫！請確認 GitHub 上同一層資料夾有 questions.js 檔案，且格式正確。");
+      activeQuestions = currentLang === "zh"
+        ? (typeof QUESTIONS_ZH !== "undefined" ? QUESTIONS_ZH : [])
+        : (typeof QUESTIONS_EN !== "undefined" ? QUESTIONS_EN : []);
+
+      if (!Array.isArray(activeQuestions) || activeQuestions.length === 0) {
+        alert(t.noQuestions);
         return;
       }
 
@@ -152,14 +211,11 @@
 
     function startTimer() {
       if (timerId) clearInterval(timerId);
-
       timeLeft = TIME_LIMIT_SEC;
       updateTimerUI();
-
       timerId = setInterval(() => {
         timeLeft--;
         updateTimerUI();
-
         if (timeLeft <= 0) {
           clearInterval(timerId);
           timerId = null;
@@ -170,17 +226,14 @@
 
     function updateTimerUI() {
       const el = document.getElementById("timer-display");
-      el.textContent = `⏱️ 剩餘 ${timeLeft} 秒`;
-      if (timeLeft <= 5) {
-        el.classList.add("warning");
-      } else {
-        el.classList.remove("warning");
-      }
+      el.textContent = I18N[currentLang].timeLeft(timeLeft);
+      el.classList.toggle("warning", timeLeft <= 5);
     }
 
     function renderQuestion() {
-      const q = QUESTIONS[currentIndex];
-      document.getElementById("progress-text").textContent = `第 ${currentIndex + 1} / ${QUESTIONS.length} 題（${q.points} 分）`;
+      const q = activeQuestions[currentIndex];
+      document.getElementById("progress-text").textContent =
+        I18N[currentLang].progress(currentIndex + 1, activeQuestions.length, q.points);
       document.getElementById("question-text").textContent = q.question;
 
       const optContainer = document.getElementById("options-container");
@@ -202,26 +255,23 @@
         fillContainer.classList.remove("hidden");
         document.getElementById("fill-input").value = "";
       }
-
       startTimer();
     }
 
     function submitChoice(selectedIndex) {
       if (timerId) { clearInterval(timerId); timerId = null; }
-      const q = QUESTIONS[currentIndex];
-      if (selectedIndex === q.answer) {
-        totalScore += q.points;
+      if (selectedIndex === activeQuestions[currentIndex].answer) {
+        totalScore += activeQuestions[currentIndex].points;
       }
       nextStep();
     }
 
     function submitFill() {
       if (timerId) { clearInterval(timerId); timerId = null; }
-      const q = QUESTIONS[currentIndex];
       const userAns = document.getElementById("fill-input").value.trim().toLowerCase();
-      const normalizedAnswers = q.acceptedAnswers.map(a => a.trim().toLowerCase());
-      if (normalizedAnswers.includes(userAns)) {
-        totalScore += q.points;
+      const normalized = activeQuestions[currentIndex].acceptedAnswers.map(a => a.trim().toLowerCase());
+      if (normalized.includes(userAns)) {
+        totalScore += activeQuestions[currentIndex].points;
       }
       nextStep();
     }
@@ -229,7 +279,7 @@
     function nextStep() {
       if (timerId) { clearInterval(timerId); timerId = null; }
       currentIndex++;
-      if (currentIndex < QUESTIONS.length) {
+      if (currentIndex < activeQuestions.length) {
         renderQuestion();
       } else {
         finishGame();
@@ -237,16 +287,19 @@
     }
 
     async function finishGame() {
+      const t = I18N[currentLang];
       const durationMs = Date.now() - startTime;
       const durationSec = (durationMs / 1000).toFixed(1);
 
       document.getElementById("view-quiz").classList.add("hidden");
       document.getElementById("view-result").classList.remove("hidden");
-      document.getElementById("result-name").textContent = `參加者：${playerName}`;
-      document.getElementById("result-score").textContent = `${totalScore} 分`;
-      document.getElementById("result-time").textContent = `作答時間：${durationSec} 秒`;
+      document.getElementById("result-name").textContent = `${t.playerLabel}${playerName}`;
+      document.getElementById("result-score").textContent = `${totalScore}${t.scoreUnit}`;
+      document.getElementById("result-time").textContent = `${t.timeLabel}${durationSec}${t.secUnit}`;
 
       const statusEl = document.getElementById("upload-status");
+      statusEl.innerHTML = t.uploading;
+
       try {
         const res = await fetch(`${FIREBASE_URL}/scores.json`, {
           method: "POST",
@@ -255,14 +308,15 @@
             name: playerName,
             score: totalScore,
             durationMs: durationMs,
+            lang: currentLang,
             createdAt: Date.now()
           })
         });
         if (!res.ok) throw new Error("Upload failed");
-        statusEl.textContent = "✅ 成績已成功送出！請看大螢幕公布名次";
+        statusEl.textContent = t.uploadSuccess;
         statusEl.style.color = "var(--success)";
       } catch (err) {
-        statusEl.textContent = "⚠️ 成績送出失敗，請確認網路連線或請工作人員協助";
+        statusEl.textContent = t.uploadFail;
         statusEl.style.color = "var(--danger)";
         console.error(err);
       }
