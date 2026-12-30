@@ -118,8 +118,8 @@ const englishQuestions = [
   },
   {
     type: "fill",
-    question: "Q8: [Fill in] What is the opposite of 'Borrow'?",
-    acceptedAnswers: ["lend"],
+    question: "Q8: [Fill in] Fill in the correct iso for 4N6T/4 need 6 threads?",
+    acceptedAnswers: ["#607","607","iso 607","ISO 607","iso#607","ISO#607","iso #607","ISO #607"],
     points: 10
   },
   {
@@ -130,7 +130,7 @@ const englishQuestions = [
   },
   {
     type: "fill",
-    question: "Q10: [Fill in] A person who takes care of sheep is called a _____.",
+    question: "Q10: [Fill in] A person who takes care of sheep is called a s _ _ _ _ _ _ _.",
     acceptedAnswers: ["shepherd"], // 牧羊人（若覺得拼字稍難，也可改提示 s _ _ _ _ _ _ _ ）
     points: 10
   }
