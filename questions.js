@@ -107,7 +107,7 @@ const englishQuestions = [
   {
     type: "fill",
     question: "Q6: [Fill in] Write our company's phone number:",
-    acceptedAnswers: ["07-3611989", "073611989","3611989"], // 請記得替換成正確的電話號碼
+    acceptedAnswers: ["07-3611989","073611989","3611989"], // 請記得替換成正確的電話號碼
     points: 10
   },
   {
