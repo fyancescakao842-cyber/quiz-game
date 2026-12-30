@@ -85,8 +85,8 @@
   <!-- 2. 答題畫面 -->
   <div id="view-quiz" class="card hidden">
     <div class="timer-row">
-      <div class="timer-badge" id="timer-display">⏱️ 剩餘 15 秒</div>
-      <div id="progress-text">第 1 / 3 題</div>
+      <div class="timer-badge" id="timer-display">⏱️ 剩餘 10 秒</div>
+      <div id="progress-text">第 1 / 10 題</div>
     </div>
     <h2 id="question-text" style="text-align:left; font-size:20px; line-height:1.4;"></h2>
 
@@ -112,6 +112,9 @@
     <p id="upload-status" style="text-align:center; font-size:14px; color:var(--muted);">成績上傳中...</p>
   </div>
 
+  <!-- 外部獨立題庫檔（之後改題目只需改 questions.js） -->
+  <script src="questions.js"></script>
+
   <script>
     // ==========================================
     // 1. 請替換成你的 Firebase Realtime Database 網址（結尾不要加斜線）
@@ -119,51 +122,9 @@
     const FIREBASE_URL = "https://quiz-game-test-89cc8-default-rtdb.asia-southeast1.firebasedatabase.app";
 
     // ==========================================
-    // 2. 每一題的倒數秒數（可自由修改，例如改成 20 或 30）
+    // 2. 每一題的倒數秒數（目前設定為 10 秒）
     // ==========================================
-    const TIME_LIMIT_SEC = 15;
-
-    // ==========================================
-    // 3. 題庫設定（可自由增減題目）
-    // type: "choice" (選擇題) 或 "fill" (填空題)
-    // points: 該題分數
-    // ==========================================
-    const QUESTIONS = [
-      {
-        type: "choice",
-        question: "高雄市路名何者錯誤？",
-        options: ["一心", "二聖", "三多", "四德"],
-        answer: 3, // 正確選項的索引（從 0 開始，1 代表二聖）
-        points: 20
-      },
-      {
-        type: "choice",
-        question: "請選出「」內正確的字：「ㄧㄤˊ」眉吐氣",
-        options: ["佯", "楊", "揚", "羊"],
-        answer: 2, // 正確選項的索引（從 0 開始，1 代表楊）
-        points: 20
-      },
-      {
-        type: "choice",
-        question: "富國製衣股份有限公司地址描述何者錯誤？",
-        options: ["高雄市", "楠梓區", "內環南路", "110號3樓"],
-        answer: 3, // 正確選項的索引（從 0 開始，1 代表楠梓區）
-        points: 20
-      },
-      {
-        type: "fill",
-        question: "【填空】請寫出「」內正確的字：三「ㄧㄤˊ」開泰",
-        // 可設定多個同義答案，比對時會自動忽略大小寫與前後空白
-        acceptedAnswers: ["陽", "陽"],
-        points: 30
-      },
-      {
-        type: "fill",
-        question: "【填空】請寫出「」內正確的字：「ㄧㄤˊ」「ㄧㄤˊ」得意",
-        acceptedAnswers: ["洋洋", "洋"],
-        points: 50
-      }
-    ];
+    const TIME_LIMIT_SEC = 10;
 
     // 遊戲狀態
     let playerName = "";
@@ -179,6 +140,13 @@
         document.getElementById("start-error").classList.remove("hidden");
         return;
       }
+
+      // 防呆：確認 questions.js 有成功載入
+      if (typeof QUESTIONS === "undefined" || !Array.isArray(QUESTIONS) || QUESTIONS.length === 0) {
+        alert("找不到題庫！請確認 GitHub 上同一層資料夾有 questions.js 檔案，且格式正確。");
+        return;
+      }
+
       playerName = input;
       currentIndex = 0;
       totalScore = 0;
