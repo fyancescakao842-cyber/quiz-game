@@ -118,7 +118,7 @@ const QUESTIONS_ZH = [
   },
   {
     type: "fill",
-    question: "Q8: [Fill in] Fill in the correct iso for 4N6T/4 need 6 threads?",
+    question: "Q8: [Fill in] Fill in the correct iso for 4 needles 6 threads?",
     acceptedAnswers: ["#607","607","iso 607","ISO 607","iso#607","ISO#607","iso #607","ISO #607"],
     points: 10
   },
