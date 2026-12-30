@@ -68,40 +68,40 @@ const QUESTIONS_ZH = [
 ];
 
 // 英文版題庫 (English Questions)
-const QUESTIONS_EN = [
+const englishQuestions = [
   {
     type: "choice",
-    question: "Q1: What color is a ripe banana?",
-    options: ["Blue", "Yellow", "Purple", "Black"],
-    answer: 1, // 0=A, 1=B, 2=C, 3=D
+    question: "Q1: What is a baby sheep called in English?",
+    options: ["Calf", "Lamb", "Foal", "Kid"],
+    answer: 1, // 0=A, 1=B, 2=C, 3=D (Lamb=小羊, Kid=小山羊)
     points: 10
   },
   {
     type: "choice",
-    question: "Q2: How many legs does a spider have?",
-    options: ["4", "6", "8", "10"],
+    question: "Q2: Which material do we get from sheep to make warm sweaters?",
+    options: ["Silk", "Cotton", "Wool", "Linen"],
     answer: 2, // 0=A, 1=B, 2=C, 3=D
     points: 10
   },
   {
     type: "choice",
-    question: "Q3: Which one is a fruit?",
-    options: ["Carrot", "Apple", "Potato", "Onion"],
+    question: "Q3: What is the plural form of 'sheep'?",
+    options: ["Sheeps", "Sheep", "Sheepes", "Shoop"],
+    answer: 1, // 0=A, 1=B, 2=C, 3=D (sheep 單複數同形)
+    points: 10
+  },
+  {
+    type: "choice",
+    question: "Q4: In English, what do people often count to help them fall asleep?",
+    options: ["Stars", "Sheep", "Cows", "Ducks"],
     answer: 1, // 0=A, 1=B, 2=C, 3=D
     points: 10
   },
   {
     type: "choice",
-    question: "Q4: What is the opposite of 'Hot'?",
-    options: ["Warm", "Cold", "Fast", "Big"],
+    question: "Q5: Which word describes the sound a sheep makes?",
+    options: ["Moo", "Baa", "Oink", "Neigh"],
     answer: 1, // 0=A, 1=B, 2=C, 3=D
-    points: 10
-  },
-  {
-    type: "choice",
-    question: "Q5: Which animal says 'Meow'?",
-    options: ["Dog", "Duck", "Cat", "Cow"],
-    answer: 2, // 0=A, 1=B, 2=C, 3=D
     points: 10
   },
   {
@@ -112,26 +112,26 @@ const QUESTIONS_EN = [
   },
   {
     type: "fill",
-    question: "Q7: [Fill in] What comes after Monday?",
-    acceptedAnswers: ["tuesday","Tuesday"],
+    question: "Q7: [Fill in] Complete the idiom: 'The _____ sheep of the family.' (Hint: a color)",
+    acceptedAnswers: ["black"], // 害群之馬/特立獨行的人
     points: 10
   },
   {
     type: "fill",
-    question: "Q8: [Fill in] Opposite of 'Up'?",
-    acceptedAnswers: ["down"],
+    question: "Q8: [Fill in] What is the opposite of 'Borrow'?",
+    acceptedAnswers: ["lend"],
     points: 10
   },
   {
     type: "fill",
-    question: "Q9: [Fill in] 10 + 5 = ? (in English word)",
-    acceptedAnswers: ["fifteen", "15"], // 保留阿拉伯數字避免有人沒看清楚
+    question: "Q9: [Fill in] Besides 'Sheep', what other animal is commonly used for the Year of the _____?",
+    acceptedAnswers: ["goat", "ram"], // 山羊或公羊
     points: 10
   },
   {
     type: "fill",
-    question: "Q10: [Fill in] Good night! Have a sweet _____.",
-    acceptedAnswers: ["dream", "dreams"],
+    question: "Q10: [Fill in] A person who takes care of sheep is called a _____.",
+    acceptedAnswers: ["shepherd"], // 牧羊人（若覺得拼字稍難，也可改提示 s _ _ _ _ _ _ _ ）
     points: 10
   }
 ];
