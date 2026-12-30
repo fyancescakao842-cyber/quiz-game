@@ -68,7 +68,7 @@ const QUESTIONS_ZH = [
 ];
 
 // 英文版題庫 (English Questions)
-const englishQuestions = [
+const QUESTIONS_ZH = [
   {
     type: "choice",
     question: "Q1: What is a baby sheep called in English?",
