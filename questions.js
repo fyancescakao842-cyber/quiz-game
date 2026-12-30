@@ -9,9 +9,9 @@ const QUESTIONS = [
       },
       {
         type: "choice",
-        question: "請選出「」內正確的字：「ㄧㄤˊ」眉吐氣",
-        options: ["佯", "楊", "揚", "羊"],
-        answer: 2, // 正確選項的索引（從 0 開始，1 代表楊）
+        question: "請選出「」內正確字音：「羴」",
+        options: ["ㄕㄢ ", "ㄧㄤˊ", "ㄏㄨㄥ ", "ㄅㄣ "],
+        answer: 0, // 正確選項的索引（從 0 開始，1 代表ㄧㄤˊ）
         points: 10
       },
       {
@@ -37,30 +37,30 @@ const QUESTIONS = [
       },
       {
         type: "fill",
-        question: "【填空】請寫出「」內正確的字：「ㄧㄤˊ」",
+        question: "【填空】請寫出「」內正確的字：神采飛「ㄧㄤˊ」",
         // 可設定多個同義答案，比對時會自動忽略大小寫與前後空白
-        acceptedAnswers: ["陽", "陽"],
+        acceptedAnswers: ["揚"],
         points: 10
       },
      {
         type: "fill",
         question: "【填空】請寫出「」內正確的字：三「ㄧㄤˊ」開泰",
         // 可設定多個同義答案，比對時會自動忽略大小寫與前後空白
-        acceptedAnswers: ["陽", "陽"],
+        acceptedAnswers: ["陽"],
         points: 10
       },
       {
         type: "fill",
-        question: "【填空】請寫出「」內正確的字：三「ㄧㄤˊ」開泰",
+        question: "【填空】請寫出「」內正確的字：A「」zing",
         // 可設定多個同義答案，比對時會自動忽略大小寫與前後空白
-        acceptedAnswers: ["陽", "陽"],
+        acceptedAnswers: ["ma","咩"],
         points: 10
       },
       {
         type: "fill",
-        question: "【填空】請寫出「」內正確的字：三「ㄧㄤˊ」開泰",
+        question: "【填空】請寫出「」內正確的字：神采飛「ㄧㄤˊ」",
         // 可設定多個同義答案，比對時會自動忽略大小寫與前後空白
-        acceptedAnswers: ["陽", "陽"],
+        acceptedAnswers: ["揚"],
         points: 10
       },
       {
