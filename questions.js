@@ -14,8 +14,7 @@ const QUESTIONS_ZH = [
     answer: 0, // 0=A, 1=B, 2=C, 3=D
     points: 10
   },
-  // 繼續往下加到第 10 題...
-   {
+  {
     type: "choice",
     question: "第 3 題：富國製衣股份有限公司地址描述何者錯誤？",
     options: ["高雄市", "楠梓區", "內環南路", "110號3樓"],
@@ -72,9 +71,61 @@ const QUESTIONS_ZH = [
 const QUESTIONS_EN = [
   {
     type: "choice",
-    question: "Q1: (Replace with your English question)",
-    options: ["Option A", "Option B", "Option C", "Option D"],
-    answer: 0,
+    question: "Q1: Which numer did NOT include in FuKwok's phoner number?",
+    options: ["1", "3", "5", "8"],
+    answer: 2,// 0=A, 1=B, 2=C, 3=D
+    points: 10
+  },
+   {
+    type: "choice",
+    question: "Q2: Which is faster?",
+    options: ["hot", "cold"],
+    answer: 0,// 0=A, 1=B
+    points: 10
+  },
+   {
+    type: "choice",
+    question: "Q3: Which numer did NOT include in FuKwok's phoner number?",
+    options: ["1", "3", "5", "8"],
+    answer: 2,// 0=A, 1=B, 2=C, 3=D
+    points: 10
+  },
+   {
+    type: "choice",
+    question: "Q4: Which numer did NOT include in FuKwok's phoner number?",
+    options: ["1", "3", "5", "8"],
+    answer: 2,// 0=A, 1=B, 2=C, 3=D
+    points: 10
+  },
+   {
+    type: "choice",
+    question: "Q5: Which numer did NOT include in FuKwok's phoner number?",
+    options: ["1", "3", "5", "8"],
+    answer: 2,// 0=A, 1=B, 2=C, 3=D
+    points: 10
+  },
+  {
+    type: "fill",
+    question: "Q6: [Fill in the blank] What do you call a deer with no eye?",
+    acceptedAnswers: ["No eye deer", "no eye deer","noeyedeer","NOEYEDEER","NO EYE DEER"],
+    points: 10
+  },
+    {
+    type: "fill",
+    question: "Q2: [Fill in the blank] (Replace with your English question)",
+    acceptedAnswers: ["answer1", "answer2"],
+    points: 10
+  },
+    {
+    type: "fill",
+    question: "Q2: [Fill in the blank] (Replace with your English question)",
+    acceptedAnswers: ["answer1", "answer2"],
+    points: 10
+  },
+    {
+    type: "fill",
+    question: "Q2: [Fill in the blank] (Replace with your English question)",
+    acceptedAnswers: ["answer1", "answer2"],
     points: 10
   },
   {
