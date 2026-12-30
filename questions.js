@@ -69,7 +69,6 @@ const QUESTIONS_ZH = [
 
 // 英文版題庫 (English Questions)
 const QUESTIONS_EN = [
- const englishQuestions = [
   {
     type: "choice",
     question: "Q1: What color is a ripe banana?",
