@@ -16,18 +16,18 @@ const QUESTIONS_ZH = [
   },
   {
     type: "choice",
-    question: "第 3 題：富國製衣股份有限公司地址描述何者錯誤？",
-    options: ["高雄市", "楠梓區", "內環南路", "110號3樓"],
-    answer: 3, // 0=A, 1=B, 2=C, 3=D
+    question: "第 3 題：富國製衣股份有限公司地址描述何者正確？",
+    options: ["高雄市", "南梓區", "內環北路", "110號3樓"],
+    answer: 0, // 0=A, 1=B, 2=C, 3=D
     points: 10
   },
-  {
-    type: "choice",
-    question: "第 4 題：請選出「」內正確的字：「ㄧㄤˊ」光宅男",
-    options: ["洋", "羊", "陽", "楊"],
-    answer: 2, // 0=A, 1=B, 2=C, 3=D
-    points: 10
-  },
+{
+  type: "choice",
+  question: "第 4 題：高雄著名的「駁二藝術特區」原本是什麼改建而成的？",
+  options: ["港口倉庫", "百貨公司", "電影院", "學校操場"],
+  answer: 0, // 港口倉庫
+  points: 10
+},
   {
     type: "choice",
     question: "第 5 題：請選擇正確字音：咩",
@@ -61,8 +61,8 @@ const QUESTIONS_ZH = [
   },
   {
     type: "fill",
-    question: "第 10 題：【填空題】請寫出「」內正確的字：喜氣「ㄧㄤˊ」「ㄧㄤˊ」",
-    acceptedAnswers: ["洋", "洋洋"],
+    question: "第 10 題：【填空題】請寫出富國製衣股份有限公司電話號碼",
+    acceptedAnswers: ["073611989", "07-3611989","3611989"],
     points: 10
   }
 ];
@@ -83,20 +83,20 @@ const QUESTIONS_EN = [
     answer: 2, // 0=A, 1=B, 2=C, 3=D
     points: 10
   },
-  {
-    type: "choice",
-    question: "Q3: What is the plural form of 'sheep'?",
-    options: ["Sheeps", "Sheep", "Sheepes", "Shoop"],
-    answer: 1, // 0=A, 1=B, 2=C, 3=D (sheep 單複數同形)
-    points: 10
-  },
-  {
-    type: "choice",
-    question: "Q4: In English, what do people often count to help them fall asleep?",
-    options: ["Stars", "Sheep", "Cows", "Ducks"],
-    answer: 1, // 0=A, 1=B, 2=C, 3=D
-    points: 10
-  },
+ {
+  type: "choice",
+  question: "Q3: Which famous Kaohsiung landmark is shaped like a huge ship and lights up beautifully at night?",
+  options: ["Taipei 101", "Kaohsiung Music Center", "Sun Moon Lake", "Alishan"],
+  answer: 1, // Kaohsiung Music Center (高雄流行音樂中心)
+  points: 10
+},
+{
+  type: "choice",
+  question: "Q4: Which iconic Taiwanese drink is loved worldwide and originally created in Taiwan?",
+  options: ["Matcha Latte", "Bubble Tea", "Thai Iced Tea", "Espresso"],
+  answer: 1, // Bubble Tea (珍珠奶茶)
+  points: 10
+},
   {
     type: "choice",
     question: "Q5: Which word describes the sound a sheep makes?",
@@ -131,7 +131,7 @@ const QUESTIONS_EN = [
   {
     type: "fill",
     question: "Q10: [Fill in] How many of our colleagues are from the Philippines?",
-    acceptedAnswers: ["6"], 
+    acceptedAnswers: ["6","six"], 
     points: 10
   }
 ];
