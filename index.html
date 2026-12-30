@@ -84,7 +84,10 @@
 
   <!-- 2. 答題畫面 -->
   <div id="view-quiz" class="card hidden">
-    <div class="progress" id="progress-text">第 1 / 3 題</div>
+    <div class="timer-row">
+      <div class="timer-badge" id="timer-display">⏱️ 剩餘 15 秒</div>
+      <div id="progress-text">第 1 / 3 題</div>
+    </div>
     <h2 id="question-text" style="text-align:left; font-size:20px; line-height:1.4;"></h2>
 
     <!-- 選擇題區塊 -->
@@ -156,27 +159,45 @@
         points: 50
       }
     ];
+// 每一題的倒數秒數（可自由修改，例如改成 20 或 30）
+    const TIME_LIMIT_SEC = 15;
 
     // 遊戲狀態
     let playerName = "";
     let currentIndex = 0;
     let totalScore = 0;
     let startTime = 0;
+    let timerId = null;      // 用來控制倒數計時器
+    let timeLeft = TIME_LIMIT_SEC;
 
-    function startGame() {
-      const input = document.getElementById("player-name").value.trim();
-      if (!input) {
-        document.getElementById("start-error").classList.remove("hidden");
-        return;
+    function startTimer() {
+      // 先清除上一題的計時器，避免重複倒數
+      if (timerId) clearInterval(timerId);
+
+      timeLeft = TIME_LIMIT_SEC;
+      updateTimerUI();
+
+      timerId = setInterval(() => {
+        timeLeft--;
+        updateTimerUI();
+
+        // 時間到，自動跳下一題（該題不給分）
+        if (timeLeft <= 0) {
+          clearInterval(timerId);
+          timerId = null;
+          nextStep();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const el = document.getElementById("timer-display");
+      el.textContent = `⏱️ 剩餘 ${timeLeft} 秒`;
+      if (timeLeft <= 5) {
+        el.classList.add("warning");
+      } else {
+        el.classList.remove("warning");
       }
-      playerName = input;
-      currentIndex = 0;
-      totalScore = 0;
-      startTime = Date.now();
-
-      document.getElementById("view-start").classList.add("hidden");
-      document.getElementById("view-quiz").classList.remove("hidden");
-      renderQuestion();
     }
 
     function renderQuestion() {
@@ -203,9 +224,13 @@
         fillContainer.classList.remove("hidden");
         document.getElementById("fill-input").value = "";
       }
+
+      // 題目渲染完成後，開始這一題的倒數
+      startTimer();
     }
 
     function submitChoice(selectedIndex) {
+      if (timerId) { clearInterval(timerId); timerId = null; }
       const q = QUESTIONS[currentIndex];
       if (selectedIndex === q.answer) {
         totalScore += q.points;
@@ -214,6 +239,7 @@
     }
 
     function submitFill() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
       const q = QUESTIONS[currentIndex];
       const userAns = document.getElementById("fill-input").value.trim().toLowerCase();
       const normalizedAnswers = q.acceptedAnswers.map(a => a.trim().toLowerCase());
@@ -224,6 +250,7 @@
     }
 
     function nextStep() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
       currentIndex++;
       if (currentIndex < QUESTIONS.length) {
         renderQuestion();
