@@ -30,9 +30,9 @@ const QUESTIONS_ZH = [
 },
   {
     type: "choice",
-    question: "第 5 題：請選擇正確字音：咩",
-    options: ["ㄇㄟ ", "ㄇ一ㄝ ", "ㄇㄝ", "ㄇㄟˊ"],
-    answer: 1, // 0=A, 1=B, 2=C, 3=D
+    question: "第 5 題：富國製衣股份有限公司內有幾位同事來自菲律賓？,
+    options: ["4", "5", "6", "7"],
+    answer: 2, // 0=A, 1=B, 2=C, 3=D
     points: 10
   },
   {
