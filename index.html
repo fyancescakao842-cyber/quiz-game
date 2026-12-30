@@ -104,22 +104,36 @@
     const QUESTIONS = [
       {
         type: "choice",
-        question: "台灣最高的山是哪一座？",
-        options: ["雪山", "玉山", "阿里山", "合歡山"],
-        answer: 1, // 正確選項的索引（從 0 開始，1 代表玉山）
+        question: "高雄市路名何者錯誤？",
+        options: ["一心", "二聖", "三多", "四德"],
+        answer: 3, // 正確選項的索引（從 0 開始，1 代表二聖）
+        points: 20
+      },
+      {
+        type: "choice",
+        question: "請選出「」內正確的字：「ㄧㄤˊ」眉吐氣",
+        options: ["佯", "楊", "揚", "羊"],
+        answer: 2, // 正確選項的索引（從 0 開始，1 代表楊）
+        points: 20
+      },
+      {
+        type: "choice",
+        question: "富國製衣股份有限公司地址描述何者錯誤？",
+        options: ["高雄市", "楠梓區", "內環南路", "110號3樓"],
+        answer: 3, // 正確選項的索引（從 0 開始，1 代表楠梓區）
         points: 20
       },
       {
         type: "fill",
-        question: "【手寫填空】請寫出台灣的首都城市名稱（兩個字）：",
+        question: "【填空】請寫出「」內正確的字：三「ㄧㄤˊ」開泰",
         // 可設定多個同義答案，比對時會自動忽略大小寫與前後空白
-        acceptedAnswers: ["台北", "臺北"],
+        acceptedAnswers: ["陽", "陽"],
         points: 30
       },
       {
         type: "fill",
-        question: "【手寫填空】「一舉兩得」的下一個常見成語接龍，請寫出包含「得」字的成語（範例）：得心應手，那「心」開頭的成語你想寫？",
-        acceptedAnswers: ["心想事成", "心領神會", "心平氣和", "心花怒放", "心安理得"],
+        question: "【填空】請寫出「」內正確的字：「ㄧㄤˊ」「ㄧㄤˊ」得意",
+        acceptedAnswers: ["洋洋", "洋"],
         points: 50
       }
     ];
