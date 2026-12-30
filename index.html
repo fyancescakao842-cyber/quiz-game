@@ -62,10 +62,6 @@
       background: #fee2e2;
       color: var(--danger);
     }
-    .tip {
-      background: #fef3c7; color: #92400e; padding: 10px 12px; border-radius: 8px;
-      font-size: 13px; margin-top: 10px; line-height: 1.5;
-    }
     .hidden { display: none; }
     .score-box { text-align: center; font-size: 42px; font-weight: 800; color: var(--primary); margin: 16px 0; }
     .error { color: var(--danger); font-size: 13px; margin-top: 8px; text-align: center; }
@@ -93,12 +89,9 @@
     <!-- 選擇題區塊 -->
     <div id="options-container" class="hidden"></div>
 
-    <!-- 填空題（手寫輸入法）區塊 -->
+    <!-- 填空題區塊 -->
     <div id="fill-container" class="hidden">
-      <input type="text" id="fill-input" placeholder="請在此輸入答案..." autocomplete="off" />
-      <div class="tip">
-        ✍️ <strong>手寫提示：</strong>點擊上方輸入框後，可切換手機鍵盤的「手寫輸入法」寫出答案。
-      </div>
+      <input type="text" id="fill-input" placeholder="請輸入你的答案..." autocomplete="off" />
       <button onclick="submitFill()">送出答案</button>
     </div>
   </div>
