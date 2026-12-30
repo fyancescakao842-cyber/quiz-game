@@ -124,14 +124,14 @@ const QUESTIONS_EN = [
   },
   {
     type: "fill",
-    question: "Q9: [Fill in] 2027*3*5=?",
-    acceptedAnswers: ["30405","30,405"], 
+    question: "Q9: [Fill in] 2026+2027=?",
+    acceptedAnswers: ["4053","4,053"], 
     points: 10
   },
   {
     type: "fill",
-    question: "Q10: [Fill in] A person who takes care of sheep is called a s _ _ _ _ _ _ _.",
-    acceptedAnswers: ["shepherd"], // 牧羊人（若覺得拼字稍難，也可改提示 s _ _ _ _ _ _ _ ）
+    question: "Q10: [Fill in] How many of our colleagues are from the Philippines?",
+    acceptedAnswers: ["6"], 
     points: 10
   }
 ];
