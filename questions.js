@@ -37,9 +37,9 @@ const QUESTIONS = [
       },
       {
         type: "fill",
-        question: "【填空】請寫出「」內正確的字：神采飛「ㄧㄤˊ」",
+        question: "【填空】猜水果：狼來了",
         // 可設定多個同義答案，比對時會自動忽略大小寫與前後空白
-        acceptedAnswers: ["揚"],
+        acceptedAnswers: ["楊桃","楊梅"],
         points: 10
       },
      {
