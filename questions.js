@@ -114,7 +114,7 @@ const QUESTIONS_EN = [
   {
     type: "fill",
     question: "Q7: [Fill in] What comes after Monday?",
-    acceptedAnswers: ["tuesday"],
+    acceptedAnswers: ["tuesday","Tuesday"],
     points: 10
   },
   {
