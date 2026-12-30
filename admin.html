@@ -17,73 +17,75 @@
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif; }
     body {
-      margin: 0; padding: 32px; background: var(--bg); color: var(--text);
+      margin: 0; padding: 28px; background: var(--bg); color: var(--text);
       min-height: 100vh; display: flex; flex-direction: column; align-items: center;
     }
-    h1 { font-size: 36px; margin: 0 0 8px 0; }
-    .subtitle { color: var(--muted); font-size: 18px; margin-bottom: 32px; }
+    h1 { font-size: 32px; margin: 0 0 6px 0; }
+    .subtitle { color: var(--muted); font-size: 16px; margin-bottom: 24px; }
     .layout {
-      display: grid; grid-template-columns: 1fr 1.4fr; gap: 32px;
-      width: 100%; max-width: 1100px;
+      display: grid; grid-template-columns: 360px 1fr; gap: 28px;
+      width: 100%; max-width: 1180px; align-items: start;
     }
     .panel {
-      background: var(--panel); border-radius: 20px; padding: 32px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: var(--panel); border-radius: 20px; padding: 28px;
+      display: flex; flex-direction: column; align-items: center;
       box-shadow: 0 15px 35px rgba(0,0,0,0.3);
     }
     #qr-img {
-      width: 280px; height: 280px; background: #fff; padding: 12px;
-      border-radius: 16px; margin: 16px 0;
+      width: 250px; height: 250px; background: #fff; padding: 10px;
+      border-radius: 14px; margin: 14px 0;
     }
-    .count-number { font-size: 64px; font-weight: 800; color: var(--gold); margin: 8px 0; }
-    .btn-row { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; justify-content: center; }
+    .count-number { font-size: 56px; font-weight: 800; color: var(--gold); margin: 4px 0; }
+    .btn-row { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; justify-content: center; }
     button {
-      padding: 14px 28px; font-size: 16px; font-weight: bold; border: none;
+      padding: 12px 24px; font-size: 15px; font-weight: bold; border: none;
       border-radius: 10px; cursor: pointer; transition: transform 0.1s;
     }
     button:active { transform: scale(0.97); }
     .btn-reveal { background: var(--accent); color: #fff; }
     .btn-reset { background: #334155; color: #f8fafc; font-size: 14px; }
-    .podium { width: 100%; display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+    .podium { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
     .rank-card {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 20px 24px; border-radius: 14px; background: #0f172a;
-      border-left: 8px solid var(--muted);
+      padding: 12px 18px; border-radius: 12px; background: #0f172a;
+      border-left: 6px solid #334155;
     }
-    .rank-1 { border-left-color: var(--gold); background: rgba(250, 204, 21, 0.1); }
-    .rank-2 { border-left-color: var(--silver); background: rgba(203, 213, 225, 0.1); }
-    .rank-3 { border-left-color: var(--bronze); background: rgba(251, 146, 60, 0.1); }
-    .rank-left { display: flex; align-items: center; gap: 16px; }
-    .medal { font-size: 32px; }
-    .player-info { font-size: 24px; font-weight: bold; }
+    .rank-1 { border-left-color: var(--gold); background: rgba(250, 204, 21, 0.12); padding: 16px 20px; }
+    .rank-2 { border-left-color: var(--silver); background: rgba(203, 213, 225, 0.1); padding: 14px 20px; }
+    .rank-3 { border-left-color: var(--bronze); background: rgba(251, 146, 60, 0.1); padding: 14px 20px; }
+    .rank-left { display: flex; align-items: center; gap: 12px; }
+    .rank-badge {
+      width: 38px; display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 800; color: var(--muted);
+    }
+    .player-info { font-size: 19px; font-weight: bold; }
+    .rank-1 .player-info { font-size: 22px; color: var(--gold); }
     .score-info { text-align: right; }
-    .score-val { font-size: 28px; font-weight: 800; color: var(--gold); }
-    .time-val { font-size: 14px; color: var(--muted); }
+    .score-val { font-size: 20px; font-weight: 800; color: var(--gold); }
+    .time-val { font-size: 12px; color: var(--muted); }
     .hidden { display: none; }
-    @media (max-width: 850px) { .layout { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
 
-  <h1>現場互動挑戰賽</h1>
-  <p class="subtitle">拿起手機掃描 QR code 立即加入！</p>
+  <h1>現場互動挑戰賽 / Live Quiz</h1>
+  <p class="subtitle">拿起手機掃描 QR code（支援中文 / English）</p>
 
   <div class="layout">
-    <!-- 左側：QR code 與即時人數 -->
     <div class="panel">
-      <div style="font-size:20px; font-weight:bold;">掃碼進入作答</div>
+      <div style="font-size:18px; font-weight:bold;">掃碼進入作答</div>
       <img id="qr-img" src="" alt="QR Code" />
-      <div style="color:var(--muted); margin-top:12px;">目前已完成作答人數</div>
+      <div style="color:var(--muted); margin-top:8px;">目前已完成作答人數</div>
       <div class="count-number" id="player-count">0</div>
     </div>
 
-    <!-- 右側：排行榜揭曉區 -->
     <div class="panel">
-      <h2 id="board-title" style="margin:0; font-size:28px;">等待揭曉前三名...</h2>
+      <h2 id="board-title" style="margin:0; font-size:24px;">等待揭曉前 10 名排行榜...</h2>
       <div id="podium" class="podium hidden"></div>
 
       <div class="btn-row">
-        <button class="btn-reveal" onclick="revealTop3()">🏆 揭曉 / 更新前三名</button>
+        <button class="btn-reveal" onclick="revealTop10()">🏆 揭曉 / 更新前 10 名</button>
         <button class="btn-reset" onclick="resetScores()">🗑️ 清空測試成績</button>
       </div>
     </div>
@@ -91,7 +93,7 @@
 
   <script>
     // ==========================================
-    // 1. 請替換成你的 Firebase 網址（與 index.html 相同，結尾不要加斜線）
+    // 1. 請替換成你的 Firebase 網址（結尾不要加斜線）
     // ==========================================
     const FIREBASE_URL = "https://quiz-game-test-89cc8-default-rtdb.asia-southeast1.firebasedatabase.app";
 
@@ -100,61 +102,65 @@
     // ==========================================
     const PLAYER_PAGE_URL = "https://fyancescakao842-cyber.github.io/quiz-game/index.html";
 
-    // 自動生成 QR code
     document.getElementById("qr-img").src =
       `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(PLAYER_PAGE_URL)}`;
 
     let latestRecords = [];
 
+    function crownSvg(color) {
+      return `<svg width="28" height="28" viewBox="0 0 24 24" fill="${color}" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+      </svg>`;
+    }
+
     async function fetchScores() {
       try {
         const res = await fetch(`${FIREBASE_URL}/scores.json`);
         const data = await res.json();
-        if (!data) {
-          latestRecords = [];
-        } else {
-          latestRecords = Object.values(data);
-        }
+        latestRecords = data ? Object.values(data) : [];
         document.getElementById("player-count").textContent = latestRecords.length;
       } catch (err) {
         console.error("抓取成績失敗：", err);
       }
     }
 
-    function revealTop3() {
-      // 排序邏輯：分數高者優先；同分時，作答時間短者優先
+    function revealTop10() {
       const sorted = [...latestRecords].sort((a, b) => {
         if (b.score !== a.score) return b.score - a.score;
         return a.durationMs - b.durationMs;
       });
 
-      const top3 = sorted.slice(0, 3);
+      const top10 = sorted.slice(0, 10);
       const podium = document.getElementById("podium");
       const title = document.getElementById("board-title");
 
-      title.textContent = "🎉 最高分前三名頒獎台 🎉";
+      title.textContent = "🎉 最高分前 10 名排行榜 🎉";
       podium.classList.remove("hidden");
 
-      if (top3.length === 0) {
+      if (top10.length === 0) {
         podium.innerHTML = `<div style="text-align:center; color:var(--muted); padding:24px;">目前還沒有人完成作答喔！</div>`;
         return;
       }
 
-      const medals = ["🥇", "🥈", "🥉"];
+      const crownColors = ["#facc15", "#cbd5e1", "#fb923c"];
       const rankClasses = ["rank-1", "rank-2", "rank-3"];
 
-      podium.innerHTML = top3.map((player, idx) => `
-        <div class="rank-card ${rankClasses[idx]}">
-          <div class="rank-left">
-            <span class="medal">${medals[idx]}</span>
-            <span class="player-info">${escapeHtml(player.name)}</span>
+      podium.innerHTML = top10.map((player, idx) => {
+        const badge = idx < 3 ? crownSvg(crownColors[idx]) : `${idx + 1}`;
+        const rowClass = idx < 3 ? rankClasses[idx] : "";
+        return `
+          <div class="rank-card ${rowClass}">
+            <div class="rank-left">
+              <div class="rank-badge">${badge}</div>
+              <span class="player-info">${escapeHtml(player.name)}</span>
+            </div>
+            <div class="score-info">
+              <div class="score-val">${player.score} 分</div>
+              <div class="time-val">${(player.durationMs / 1000).toFixed(1)} 秒</div>
+            </div>
           </div>
-          <div class="score-info">
-            <div class="score-val">${player.score} 分</div>
-            <div class="time-val">耗時 ${(player.durationMs / 1000).toFixed(1)} 秒</div>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     async function resetScores() {
@@ -164,20 +170,18 @@
         latestRecords = [];
         document.getElementById("player-count").textContent = "0";
         document.getElementById("podium").classList.add("hidden");
-        document.getElementById("board-title").textContent = "已清空，等待揭曉前三名...";
+        document.getElementById("board-title").textContent = "已清空，等待揭曉前 10 名排行榜...";
       } catch (err) {
         alert("清空失敗，請檢查 Firebase 權限設定。");
       }
     }
 
-    // 防止參加者輸入 HTML 標籤造成 XSS
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, s => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[s]));
     }
 
-    // 頁面開啟後每 2 秒更新一次人數
     fetchScores();
     setInterval(fetchScores, 2000);
   </script>
