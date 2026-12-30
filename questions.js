@@ -124,8 +124,8 @@ const QUESTIONS_EN = [
   },
   {
     type: "fill",
-    question: "Q9: [Fill in] Besides 'Sheep', what other animal is commonly used for the Year of the _____?",
-    acceptedAnswers: ["goat", "ram"], // 山羊或公羊
+    question: "Q9: [Fill in] 2027*3*5=?",
+    acceptedAnswers: ["30405","30,405"], 
     points: 10
   },
   {
