@@ -110,10 +110,10 @@ const QUESTIONS_EN = [
     acceptedAnswers: ["07-3611989","073611989","3611989"], // 請記得替換成正確的電話號碼
     points: 10
   },
-  {
+ {
     type: "fill",
-    question: "Q7: [Fill in] Complete the idiom: 'The _____ sheep of the family.' (Hint: a color)",
-    acceptedAnswers: ["black"], // 害群之馬/特立獨行的人
+    question: "Q7: [Fill in] What is the famous river in Kaohsiung? The '_____ River'. (Hint: ❤️)",
+    acceptedAnswers: ["Love", "love"], // 愛河 (Love River)
     points: 10
   },
   {
