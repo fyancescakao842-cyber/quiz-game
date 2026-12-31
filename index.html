@@ -314,7 +314,7 @@
     async function finishGame() {
       const t = I18N[currentLang];
       const durationMs = Date.now() - startTime;
-      const durationSec = (durationMs / 1000).toFixed(1);
+      const durationSec = (durationMs / 1000).toFixed(2);
 
       document.getElementById("view-quiz").classList.add("hidden");
       document.getElementById("view-result").classList.remove("hidden");
