@@ -154,14 +154,13 @@
         return a.durationMs - b.durationMs;
       });
 
-      const top10 = sorted.slice(0, 10);
       const podium = document.getElementById("podium");
       const title = document.getElementById("board-title");
 
       title.textContent = "🎉 最高分前 10 名排行榜 🎉";
       podium.classList.remove("hidden");
 
-      if (top10.length === 0) {
+      if (sorted.length === 0) {
         podium.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; color:var(--muted); padding:24px;">目前還沒有人完成作答喔！</div>`;
         return;
       }
@@ -169,11 +168,29 @@
       const crownColors = ["#facc15", "#cbd5e1", "#fb923c"];
       const rankClasses = ["rank-1", "rank-2", "rank-3"];
 
-      podium.innerHTML = top10.map((player, idx) => {
-        const badge = idx < 3
-          ? `${crownSvg(crownColors[idx])}<span>${idx + 1}</span>`
-          : `${idx + 1}`;
-        const rowClass = idx < 3 ? rankClasses[idx] : "";
+      // 計算名次（分數與小數點後 2 位秒數相同就並列）
+      let displayRank = 1;
+      const ranked = sorted.map((player, idx) => {
+        const timeStr = (player.durationMs / 1000).toFixed(2);
+        if (idx > 0) {
+          const prev = sorted[idx - 1];
+          const prevTimeStr = (prev.durationMs / 1000).toFixed(2);
+          if (player.score !== prev.score || timeStr !== prevTimeStr) {
+            displayRank = idx + 1;
+          }
+        }
+        return { ...player, timeStr, rank: displayRank };
+      });
+
+      // 取名次在 10 以內的參賽者（若有並列第 10 名也會一併顯示）
+      const topList = ranked.filter(p => p.rank <= 10);
+
+      podium.innerHTML = topList.map(player => {
+        const isTop3 = player.rank <= 3;
+        const badge = isTop3
+          ? `${crownSvg(crownColors[player.rank - 1])}<span>${player.rank}</span>`
+          : `${player.rank}`;
+        const rowClass = isTop3 ? rankClasses[player.rank - 1] : "";
         return `
           <div class="rank-card ${rowClass}">
             <div class="rank-left">
@@ -182,7 +199,7 @@
             </div>
             <div class="score-info">
               <div class="score-val">${player.score} 分</div>
-              <div class="time-val">${(player.durationMs / 1000).toFixed(2)} 秒</div>
+              <div class="time-val">${player.timeStr} 秒</div>
             </div>
           </div>
         `;
