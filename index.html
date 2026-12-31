@@ -46,6 +46,7 @@
       color: #fff; background: var(--primary); border: none; border-radius: 10px; cursor: pointer;
     }
     button:hover { background: var(--primary-hover); }
+    button:disabled { background: #9ca3af; cursor: not-allowed; }
     .option-btn {
       background: #f9fafb; color: var(--text); border: 2px solid #e5e7eb;
       margin-top: 10px; text-align: left; font-weight: 500;
@@ -68,7 +69,7 @@
     .timer-badge.warning { background: #fee2e2; color: var(--danger); }
     .hidden { display: none; }
     .score-box { text-align: center; font-size: 42px; font-weight: 800; color: var(--primary); margin: 16px 0; }
-    .error { color: var(--danger); font-size: 13px; margin-top: 8px; text-align: center; }
+    .error { color: var(--danger); font-size: 13px; margin-top: 8px; text-align: center; line-height: 1.4; }
     .keep-open-notice {
       background: #fef3c7;
       border: 2px solid #f59e0b;
@@ -143,6 +144,8 @@
         subtitle: "輸入你的暱稱，看看誰是今天的第一名！",
         namePlaceholder: "請輸入你的名字或暱稱",
         nameError: "請先輸入名字再開始喔！",
+        nameDuplicate: "這個名字已經有人使用了！請加上部門或數字（例如：小明2）",
+        checkingName: "檢查中...",
         startBtn: "開始挑戰",
         fillPlaceholder: "請輸入你的答案...",
         submitBtn: "送出答案",
@@ -164,6 +167,8 @@
         subtitle: "Enter your name and compete for the Top 10!",
         namePlaceholder: "Enter your name or nickname",
         nameError: "Please enter your name first!",
+        nameDuplicate: "This name is already taken! Please add your team or a number (e.g., Alex2).",
+        checkingName: "Checking...",
         startBtn: "Start Quiz",
         fillPlaceholder: "Type your answer...",
         submitBtn: "Submit Answer",
@@ -207,11 +212,17 @@
       document.getElementById("ui-keep-open").innerHTML = t.keepOpenNotice;
     }
 
-    function startGame() {
+    async function startGame() {
       const t = I18N[currentLang];
       const input = document.getElementById("player-name").value.trim();
+      const errorEl = document.getElementById("start-error");
+      const startBtn = document.getElementById("ui-start-btn");
+
+      errorEl.classList.add("hidden");
+
       if (!input) {
-        document.getElementById("start-error").classList.remove("hidden");
+        errorEl.textContent = t.nameError;
+        errorEl.classList.remove("hidden");
         return;
       }
 
@@ -223,6 +234,33 @@
         alert(t.noQuestions);
         return;
       }
+
+      // 暫時鎖住按鈕避免連點，並去 Firebase 檢查名字是否重複
+      startBtn.disabled = true;
+      startBtn.textContent = t.checkingName;
+
+      try {
+        const res = await fetch(`${FIREBASE_URL}/scores.json`);
+        const data = await res.json();
+        if (data) {
+          const normalizedInput = input.toLowerCase();
+          const exists = Object.values(data).some(
+            record => record && record.name && record.name.trim().toLowerCase() === normalizedInput
+          );
+          if (exists) {
+            errorEl.textContent = t.nameDuplicate;
+            errorEl.classList.remove("hidden");
+            startBtn.disabled = false;
+            startBtn.textContent = t.startBtn;
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn("檢查重複名字失敗，略過檢查：", err);
+      }
+
+      startBtn.disabled = false;
+      startBtn.textContent = t.startBtn;
 
       playerName = input;
       currentIndex = 0;
