@@ -3,63 +3,234 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>互動問答 - 大螢幕控場台</title>
+  <title>互動問答大螢幕 / Live Quiz Leaderboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --gold: #facc15;
-      --silver: #cbd5e1;
-      --bronze: #fb923c;
-      --accent: #6366f1;
+      /* 復古紅金配色 */
+      --bg-top: #5c0f12;
+      --bg-bottom: #2b0608;
+      --panel: rgba(74, 12, 15, 0.92);
+      --card-bg: rgba(45, 7, 9, 0.85);
+      --gold: #f6cf73;
+      --gold-bright: #ffe599;
+      --gold-deep: #c59134;
+      --silver: #e5ded2;
+      --bronze: #df9156;
+      --text: #fff7e6;
+      --muted: #e2c6a6;
+      --btn-red: #9b1c1c;
     }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Noto Serif TC", "PMingLiU", "Times New Roman", serif;
+    }
+
     body {
-      margin: 0; padding: 16px 24px; background: var(--bg); color: var(--text);
-      min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+      margin: 0;
+      padding: 16px 24px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(246, 207, 115, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(246, 207, 115, 0.10), transparent 40%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
     }
-    h1 { font-size: 32px; margin: 0 0 6px 0; }
-    .subtitle { color: var(--muted); font-size: 16px; margin: 0 0 20px 0; }
+
+    /* 頂部復古標題 */
+    .header {
+      text-align: center;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px double rgba(246, 207, 115, 0.55);
+      width: 100%;
+      max-width: 1240px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 900;
+      margin: 0;
+      color: var(--gold-bright);
+      letter-spacing: 2px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .en-title {
+      display: block;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 2.5px;
+      margin-top: 4px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 8px 0 0 0;
+      letter-spacing: 0.5px;
+    }
+
     .layout {
-      display: grid; grid-template-columns: 340px 1fr; gap: 24px;
-      width: 100%; max-width: 1240px; align-items: start;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 24px;
+      width: 100%;
+      max-width: 1240px;
+      align-items: start;
     }
+
+    /* 復古雙線金框面板 */
     .panel {
-      background: var(--panel); border-radius: 20px; padding: 20px 24px;
-      display: flex; flex-direction: column; align-items: center;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+      background: var(--panel);
+      border: 2px solid var(--gold-deep);
+      outline: 1px solid rgba(246, 207, 115, 0.4);
+      outline-offset: -8px;
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
     }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      text-align: center;
+      margin: 0;
+      letter-spacing: 1px;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 2px;
+      letter-spacing: 0.5px;
+    }
+
+    /* QR Code 金框 */
+    .qr-frame {
+      background: #fffaf0;
+      padding: 10px;
+      border-radius: 12px;
+      border: 3px solid var(--gold-deep);
+      margin: 14px 0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    }
+
     #qr-img {
-      width: 240px; height: 240px; background: #fff; padding: 10px;
-      border-radius: 14px; margin: 14px 0;
+      width: 220px;
+      height: 220px;
+      display: block;
     }
-    .count-number { font-size: 56px; font-weight: 800; color: var(--gold); margin: 4px 0; }
-    .btn-row { display: flex; gap: 12px; margin-top: 18px; flex-wrap: wrap; justify-content: center; }
+
+    .count-label {
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .count-number {
+      font-size: 56px;
+      font-weight: 900;
+      color: var(--gold-bright);
+      line-height: 1.05;
+      margin: 4px 0 0 0;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
     button {
-      padding: 12px 24px; font-size: 15px; font-weight: bold; border: none;
-      border-radius: 10px; cursor: pointer; transition: transform 0.1s;
+      padding: 11px 22px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: transform 0.1s, filter 0.15s;
     }
+
+    button:hover { filter: brightness(1.08); }
     button:active { transform: scale(0.97); }
-    .btn-reveal { background: var(--accent); color: #fff; }
-    .btn-reset { background: #334155; color: #f8fafc; font-size: 14px; }
+
+    .btn-reveal {
+      background: linear-gradient(180deg, #f8d882 0%, #c9922c 100%);
+      color: #3b080a;
+      border: 1px solid #ffeab0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-reset {
+      background: rgba(45, 7, 9, 0.9);
+      color: var(--muted);
+      border: 1px solid rgba(246, 207, 115, 0.45);
+      font-size: 14px;
+    }
+
+    /* 雙欄前 10 名排行榜 */
     .podium {
       width: 100%;
       display: grid;
-      grid-template-columns: 1fr 1fr; /* 左右雙欄，一頁直接顯示 10 名 */
-      gap: 10px 16px;
-      margin-top: 14px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 14px;
+      margin-top: 16px;
     }
+
     .rank-card {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 16px; border-radius: 12px; background: #0f172a;
-      border-left: 6px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--card-bg);
+      border: 1px solid rgba(246, 207, 115, 0.25);
+      border-left: 6px solid rgba(246, 207, 115, 0.45);
     }
-    .rank-1 { border-left-color: var(--gold); background: rgba(250, 204, 21, 0.14); padding: 12px 16px; }
-    .rank-2 { border-left-color: var(--silver); background: rgba(203, 213, 225, 0.12); padding: 12px 16px; }
-    .rank-3 { border-left-color: var(--bronze); background: rgba(251, 146, 60, 0.12); padding: 12px 16px; }
-    .rank-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+    .rank-1 {
+      border: 1px solid rgba(255, 229, 153, 0.7);
+      border-left: 6px solid var(--gold-bright);
+      background: linear-gradient(90deg, rgba(246, 207, 115, 0.26) 0%, rgba(74, 12, 15, 0.9) 100%);
+      padding: 12px 14px;
+    }
+
+    .rank-2 {
+      border-left: 6px solid var(--silver);
+      background: linear-gradient(90deg, rgba(229, 222, 210, 0.16) 0%, rgba(64, 10, 13, 0.9) 100%);
+      padding: 11px 14px;
+    }
+
+    .rank-3 {
+      border-left: 6px solid var(--bronze);
+      background: linear-gradient(90deg, rgba(223, 145, 86, 0.20) 0%, rgba(64, 10, 13, 0.9) 100%);
+      padding: 11px 14px;
+    }
+
+    .rank-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
     .rank-badge {
       width: 42px;
       flex-shrink: 0;
@@ -68,23 +239,56 @@
       align-items: center;
       justify-content: center;
       font-size: 18px;
-      font-weight: 800;
+      font-weight: 900;
       color: var(--muted);
-      line-height: 1.1;
+      line-height: 1.05;
     }
-    .rank-1 .rank-badge { color: var(--gold); }
+
+    .rank-1 .rank-badge { color: var(--gold-bright); }
     .rank-2 .rank-badge { color: var(--silver); }
     .rank-3 .rank-badge { color: var(--bronze); }
+
     .player-info {
-      font-size: 18px; font-weight: bold;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .rank-1 .player-info { font-size: 20px; color: var(--gold); }
-    .score-info { text-align: right; flex-shrink: 0; margin-left: 8px; }
-    .score-val { font-size: 24px; font-weight: 800; color: var(--gold); line-height: 1.1; }
-    .time-val { font-size: 14px; font-weight: 600; color: var(--silver); margin-top: 2px; }
-    .rank-1 .score-val { font-size: 28px; }
+
+    .rank-1 .player-info {
+      font-size: 20px;
+      color: var(--gold-bright);
+    }
+
+    .score-info {
+      text-align: right;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+
+    .score-val {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .rank-1 .score-val {
+      font-size: 28px;
+      color: var(--gold-bright);
+    }
+
+    .time-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
     .hidden { display: none; }
+
     @media (max-width: 960px) {
       .layout { grid-template-columns: 1fr; }
       .podium { grid-template-columns: 1fr; }
@@ -93,24 +297,38 @@
 </head>
 <body>
 
-  <h1>現場互動挑戰賽 / Live Quiz</h1>
-  <p class="subtitle">拿起手機掃描 QR code（支援中文 / English）</p>
+  <div class="header">
+    <h1>
+      🧧 現場互動挑戰賽
+      <span class="en-title">LIVE QUIZ CHALLENGE</span>
+    </h1>
+    <p class="subtitle">拿起手機掃描 QR Code（支援中文 / English） · Scan the QR code to join</p>
+  </div>
 
   <div class="layout">
+    <!-- 左側：掃碼與人數 -->
     <div class="panel">
-      <div style="font-size:18px; font-weight:bold;">掃碼進入作答</div>
-      <img id="qr-img" src="" alt="QR Code" />
-      <div style="color:var(--muted); margin-top:6px;">目前已完成作答人數</div>
+      <div class="section-title">掃碼進入作答</div>
+      <div class="section-sub">Scan to Start</div>
+
+      <div class="qr-frame">
+        <img id="qr-img" src="" alt="QR Code" />
+      </div>
+
+      <div class="count-label">目前已完成作答人數<br>Players Finished</div>
       <div class="count-number" id="player-count">0</div>
     </div>
 
+    <!-- 右側：前 10 名排行榜 -->
     <div class="panel">
-      <h2 id="board-title" style="margin:0; font-size:24px;">等待揭曉前 10 名排行榜...</h2>
+      <h2 id="board-title" class="section-title" style="font-size:24px;">等待揭曉前 10 名排行榜...</h2>
+      <div id="board-sub" class="section-sub">Waiting to Reveal the Top 10 Leaderboard...</div>
+
       <div id="podium" class="podium hidden"></div>
 
       <div class="btn-row">
-        <button class="btn-reveal" onclick="revealTop10()">🏆 揭曉 / 更新前 10 名</button>
-        <button class="btn-reset" onclick="resetScores()">🗑️ 清空測試成績</button>
+        <button class="btn-reveal" onclick="revealTop10()">🏆 揭曉 / 更新前 10 名<br><span style="font-size:12px;">Reveal / Refresh Top 10</span></button>
+        <button class="btn-reset" onclick="resetScores()">🗑️ 清空測試成績<br><span style="font-size:11px;">Clear All Scores</span></button>
       </div>
     </div>
   </div>
@@ -156,16 +374,18 @@
 
       const podium = document.getElementById("podium");
       const title = document.getElementById("board-title");
+      const sub = document.getElementById("board-sub");
 
       title.textContent = "🎉 最高分前 10 名排行榜 🎉";
+      sub.textContent = "Top 10 Leaderboard";
       podium.classList.remove("hidden");
 
       if (sorted.length === 0) {
-        podium.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; color:var(--muted); padding:24px;">目前還沒有人完成作答喔！</div>`;
+        podium.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; color:var(--muted); padding:24px;">目前還沒有人完成作答喔！<br>No submissions yet!</div>`;
         return;
       }
 
-      const crownColors = ["#facc15", "#cbd5e1", "#fb923c"];
+      const crownColors = ["#ffe599", "#e5ded2", "#df9156"];
       const rankClasses = ["rank-1", "rank-2", "rank-3"];
 
       // 計算名次（分數與小數點後 2 位秒數相同就並列）
@@ -199,7 +419,7 @@
             </div>
             <div class="score-info">
               <div class="score-val">${player.score} 分</div>
-              <div class="time-val">${player.timeStr} 秒</div>
+              <div class="time-val">${player.timeStr} s</div>
             </div>
           </div>
         `;
@@ -207,15 +427,16 @@
     }
 
     async function resetScores() {
-      if (!confirm("確定要清空 Firebase 上所有的成績紀錄嗎？（清空後無法復原）")) return;
+      if (!confirm("確定要清空 Firebase 上所有的成績紀錄嗎？（清空後無法復原）\nClear all scores? This cannot be undone.")) return;
       try {
         await fetch(`${FIREBASE_URL}/scores.json`, { method: "DELETE" });
         latestRecords = [];
         document.getElementById("player-count").textContent = "0";
         document.getElementById("podium").classList.add("hidden");
         document.getElementById("board-title").textContent = "已清空，等待揭曉前 10 名排行榜...";
+        document.getElementById("board-sub").textContent = "Cleared. Waiting to Reveal the Top 10 Leaderboard...";
       } catch (err) {
-        alert("清空失敗，請檢查 Firebase 權限設定。");
+        alert("清空失敗，請檢查 Firebase 權限設定。\nFailed to clear scores.");
       }
     }
 
