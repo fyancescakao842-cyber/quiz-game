@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>互動問答大螢幕 / Live Quiz Leaderboard</title>
+  <title>咩有問題！快問快答 / Live Quiz Leaderboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
   <style>
-   :root {
+    :root {
       /* 復古磚紅 × 霧金 × 米白配色 */
       --bg-top: #b8615c;
       --bg-bottom: #a3504b;
@@ -38,8 +38,8 @@
       align-items: center;
       color: var(--text);
       background:
-        radial-gradient(circle at 15% 20%, rgba(246, 207, 115, 0.12), transparent 40%),
-        radial-gradient(circle at 85% 80%, rgba(246, 207, 115, 0.10), transparent 40%),
+        radial-gradient(circle at 15% 20%, rgba(246, 235, 212, 0.10), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(203, 185, 148, 0.12), transparent 40%),
         linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
     }
 
@@ -48,7 +48,7 @@
       text-align: center;
       margin-bottom: 16px;
       padding-bottom: 10px;
-      border-bottom: 2px double rgba(246, 207, 115, 0.55);
+      border-bottom: 2px double rgba(203, 185, 148, 0.75);
       width: 100%;
       max-width: 1240px;
     }
@@ -59,7 +59,7 @@
       margin: 0;
       color: var(--gold-bright);
       letter-spacing: 2px;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
     }
 
     .en-title {
@@ -87,18 +87,18 @@
       align-items: start;
     }
 
-    /* 復古雙線金框面板 */
+    /* 復古雙線霧金框面板 */
     .panel {
       background: var(--panel);
       border: 2px solid var(--gold-deep);
-      outline: 1px solid rgba(246, 207, 115, 0.4);
+      outline: 1px solid rgba(246, 235, 212, 0.45);
       outline-offset: -8px;
       border-radius: 16px;
       padding: 22px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 14px 32px rgba(68, 22, 20, 0.38);
     }
 
     .section-title {
@@ -118,14 +118,14 @@
       letter-spacing: 0.5px;
     }
 
-    /* QR Code 金框 */
+    /* QR Code 霧金框 */
     .qr-frame {
       background: #fffaf0;
       padding: 10px;
       border-radius: 12px;
       border: 3px solid var(--gold-deep);
       margin: 14px 0;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
     }
 
     #qr-img {
@@ -147,7 +147,7 @@
       color: var(--gold-bright);
       line-height: 1.05;
       margin: 4px 0 0 0;
-      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
     }
 
     .btn-row {
@@ -168,20 +168,20 @@
       transition: transform 0.1s, filter 0.15s;
     }
 
-    button:hover { filter: brightness(1.08); }
+    button:hover { filter: brightness(1.06); }
     button:active { transform: scale(0.97); }
 
     .btn-reveal {
-      background: linear-gradient(180deg, #f8d882 0%, #c9922c 100%);
-      color: #3b080a;
-      border: 1px solid #ffeab0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      background: #cbb994;
+      color: #6b2e2a;
+      border: 2px solid #f6ebd4;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     }
 
     .btn-reset {
-      background: rgba(45, 7, 9, 0.9);
-      color: var(--muted);
-      border: 1px solid rgba(246, 207, 115, 0.45);
+      background: rgba(138, 63, 59, 0.85);
+      color: #f6ebd4;
+      border: 1px solid #cbb994;
       font-size: 14px;
     }
 
@@ -201,26 +201,26 @@
       padding: 10px 14px;
       border-radius: 10px;
       background: var(--card-bg);
-      border: 1px solid rgba(246, 207, 115, 0.25);
-      border-left: 6px solid rgba(246, 207, 115, 0.45);
+      border: 1px solid rgba(203, 185, 148, 0.35);
+      border-left: 6px solid rgba(203, 185, 148, 0.65);
     }
 
     .rank-1 {
-      border: 1px solid rgba(255, 229, 153, 0.7);
-      border-left: 6px solid var(--gold-bright);
-      background: linear-gradient(90deg, rgba(246, 207, 115, 0.26) 0%, rgba(74, 12, 15, 0.9) 100%);
+      border: 2px solid #f6ebd4;
+      border-left: 6px solid #f6ebd4;
+      background: rgba(203, 185, 148, 0.28);
       padding: 12px 14px;
     }
 
     .rank-2 {
       border-left: 6px solid var(--silver);
-      background: linear-gradient(90deg, rgba(229, 222, 210, 0.16) 0%, rgba(64, 10, 13, 0.9) 100%);
+      background: rgba(230, 214, 188, 0.18);
       padding: 11px 14px;
     }
 
     .rank-3 {
       border-left: 6px solid var(--bronze);
-      background: linear-gradient(90deg, rgba(223, 145, 86, 0.20) 0%, rgba(64, 10, 13, 0.9) 100%);
+      background: rgba(217, 160, 123, 0.20);
       padding: 11px 14px;
     }
 
@@ -321,13 +321,13 @@
 
     <!-- 右側：前 10 名排行榜 -->
     <div class="panel">
-      <h2 id="board-title" class="section-title" style="font-size:24px;">等待揭曉前 10 名排行榜...</h2>
-      <div id="board-sub" class="section-sub">Waiting to Reveal the Top 10 Leaderboard...</div>
+      <h2 id="board-title" class="section-title" style="font-size:24px;">等待揭曉快狠準排行榜...</h2>
+      <div id="board-sub" class="section-sub">Waiting to Reveal the Top 10: Fastest &amp; Sharpest...</div>
 
       <div id="podium" class="podium hidden"></div>
 
       <div class="btn-row">
-        <button class="btn-reveal" onclick="revealTop10()">🏆 揭曉 / 更新前 10 名<br><span style="font-size:12px;">Reveal / Refresh Top 10</span></button>
+        <button class="btn-reveal" onclick="revealTop10()">🏆 揭曉 / 更新排行榜<br><span style="font-size:12px;">Reveal / Refresh Top 10</span></button>
         <button class="btn-reset" onclick="resetScores()">🗑️ 清空測試成績<br><span style="font-size:11px;">Clear All Scores</span></button>
       </div>
     </div>
@@ -385,7 +385,7 @@
         return;
       }
 
-      const crownColors = ["#ffe599", "#e5ded2", "#df9156"];
+      const crownColors = ["#f6ebd4", "#e6d6bc", "#d9a07b"];
       const rankClasses = ["rank-1", "rank-2", "rank-3"];
 
       // 計算名次（分數與小數點後 2 位秒數相同就並列）
@@ -433,8 +433,8 @@
         latestRecords = [];
         document.getElementById("player-count").textContent = "0";
         document.getElementById("podium").classList.add("hidden");
-        document.getElementById("board-title").textContent = "已清空，等待揭曉前 10 名排行榜...";
-        document.getElementById("board-sub").textContent = "Cleared. Waiting to Reveal the Top 10 Leaderboard...";
+        document.getElementById("board-title").textContent = "已清空，等待揭曉快狠準排行榜...";
+        document.getElementById("board-sub").textContent = "Cleared. Waiting to Reveal the Top 10: Fastest & Sharpest...";
       } catch (err) {
         alert("清空失敗，請檢查 Firebase 權限設定。\nFailed to clear scores.");
       }
