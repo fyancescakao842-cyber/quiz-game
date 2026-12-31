@@ -21,13 +21,13 @@ const QUESTIONS_ZH = [
     answer: 0, // 0=A, 1=B, 2=C, 3=D
     points: 10
   },
-{
+  {
   type: "choice",
   question: "第 4 題：高雄著名的「駁二藝術特區」原本是什麼改建而成的？",
   options: ["港口倉庫", "百貨公司", "電影院", "學校操場"],
   answer: 0, // 港口倉庫
   points: 10
-},
+  },
   {
     type: "choice",
     question: "第 5 題：富國製衣股份有限公司內有幾位同事來自菲律賓？",
@@ -83,20 +83,20 @@ const QUESTIONS_EN = [
     answer: 2, // 0=A, 1=B, 2=C, 3=D
     points: 10
   },
- {
+  {
   type: "choice",
   question: "Q3: Which famous Kaohsiung landmark is shaped like a huge ship and lights up beautifully at night?",
   options: ["Taipei 101", "Kaohsiung Music Center", "Sun Moon Lake", "Alishan"],
   answer: 1, // Kaohsiung Music Center (高雄流行音樂中心)
   points: 10
-},
-{
+ },
+ {
   type: "choice",
   question: "Q4: Which iconic Taiwanese drink is loved worldwide and originally created in Taiwan?",
   options: ["Matcha Latte", "Bubble Tea", "Thai Iced Tea", "Espresso"],
   answer: 1, // Bubble Tea (珍珠奶茶)
   points: 10
-},
+  },
   {
     type: "choice",
     question: "Q5: Which word describes the sound a sheep makes?",
@@ -110,7 +110,7 @@ const QUESTIONS_EN = [
     acceptedAnswers: ["07-3611989","073611989","3611989"], // 請記得替換成正確的電話號碼
     points: 10
   },
- {
+  {
     type: "fill",
     question: "Q7: [Fill in] What is the famous river in Kaohsiung? The '_____ River'. (Hint: ❤️)",
     acceptedAnswers: ["Love", "love"], // 愛河 (Love River)
