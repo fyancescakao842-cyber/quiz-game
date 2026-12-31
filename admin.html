@@ -9,19 +9,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* 復古磚紅 × 霧金 × 米白配色 */
-      --bg-top: #b8615c;
-      --bg-bottom: #a3504b;
-      --panel: rgba(163, 80, 75, 0.92);
-      --card-bg: rgba(138, 63, 59, 0.78);
-      --gold: #cbb994;
-      --gold-bright: #f6ebd4;
-      --gold-deep: #cbb994;
-      --silver: #e6d6bc;
-      --bronze: #d9a07b;
-      --text: #f6ebd4;
-      --muted: #e6d6bc;
-      --btn-red: #8c3f3b;
+      /* 復古磚紅 × 霧金 × 米白（投影高對比版） */
+      --bg-top: #8f3834;
+      --bg-bottom: #63221f;
+      --panel: rgba(117, 42, 39, 0.96);
+      --card-bg: rgba(89, 29, 26, 0.92);
+      --gold: #e0c690;
+      --gold-bright: #fff8e8;
+      --gold-deep: #d6ba82;
+      --silver: #f0e4cd;
+      --bronze: #e6a97e;
+      --text: #fff8e8;
+      --muted: #f2e0be;
+      --btn-red: #5e1f1c;
     }
 
     * {
@@ -38,8 +38,8 @@
       align-items: center;
       color: var(--text);
       background:
-        radial-gradient(circle at 15% 20%, rgba(246, 235, 212, 0.10), transparent 40%),
-        radial-gradient(circle at 85% 80%, rgba(203, 185, 148, 0.12), transparent 40%),
+        radial-gradient(circle at 15% 20%, rgba(255, 248, 232, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(224, 198, 144, 0.10), transparent 40%),
         linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
     }
 
@@ -48,7 +48,7 @@
       text-align: center;
       margin-bottom: 16px;
       padding-bottom: 10px;
-      border-bottom: 2px double rgba(203, 185, 148, 0.75);
+      border-bottom: 2px double rgba(224, 198, 144, 0.8);
       width: 100%;
       max-width: 1240px;
     }
@@ -59,7 +59,7 @@
       margin: 0;
       color: var(--gold-bright);
       letter-spacing: 2px;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
     }
 
     .en-title {
@@ -91,14 +91,14 @@
     .panel {
       background: var(--panel);
       border: 2px solid var(--gold-deep);
-      outline: 1px solid rgba(246, 235, 212, 0.45);
+      outline: 1px solid rgba(255, 248, 232, 0.45);
       outline-offset: -8px;
       border-radius: 16px;
       padding: 22px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      box-shadow: 0 14px 32px rgba(68, 22, 20, 0.38);
+      box-shadow: 0 14px 32px rgba(42, 12, 10, 0.5);
     }
 
     .section-title {
@@ -125,7 +125,7 @@
       border-radius: 12px;
       border: 3px solid var(--gold-deep);
       margin: 14px 0;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     }
 
     #qr-img {
@@ -147,7 +147,7 @@
       color: var(--gold-bright);
       line-height: 1.05;
       margin: 4px 0 0 0;
-      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
     }
 
     .btn-row {
@@ -172,16 +172,16 @@
     button:active { transform: scale(0.97); }
 
     .btn-reveal {
-      background: #cbb994;
-      color: #6b2e2a;
-      border: 2px solid #f6ebd4;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      background: #e0c690;
+      color: #4a1513;
+      border: 2px solid #fff8e8;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
 
     .btn-reset {
-      background: rgba(138, 63, 59, 0.85);
-      color: #f6ebd4;
-      border: 1px solid #cbb994;
+      background: rgba(89, 29, 26, 0.95);
+      color: #fff8e8;
+      border: 2px solid #d6ba82;
       font-size: 14px;
     }
 
@@ -201,26 +201,27 @@
       padding: 10px 14px;
       border-radius: 10px;
       background: var(--card-bg);
-      border: 1px solid rgba(203, 185, 148, 0.35);
-      border-left: 6px solid rgba(203, 185, 148, 0.65);
+      border: 1px solid rgba(224, 198, 144, 0.45);
+      border-left: 6px solid rgba(224, 198, 144, 0.75);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
     }
 
     .rank-1 {
-      border: 2px solid #f6ebd4;
-      border-left: 6px solid #f6ebd4;
-      background: rgba(203, 185, 148, 0.28);
+      border: 2px solid #fff8e8;
+      border-left: 6px solid #fff8e8;
+      background: rgba(224, 198, 144, 0.30);
       padding: 12px 14px;
     }
 
     .rank-2 {
       border-left: 6px solid var(--silver);
-      background: rgba(230, 214, 188, 0.18);
+      background: rgba(240, 228, 205, 0.18);
       padding: 11px 14px;
     }
 
     .rank-3 {
       border-left: 6px solid var(--bronze);
-      background: rgba(217, 160, 123, 0.20);
+      background: rgba(230, 169, 126, 0.22);
       padding: 11px 14px;
     }
 
@@ -385,7 +386,7 @@
         return;
       }
 
-      const crownColors = ["#f6ebd4", "#e6d6bc", "#d9a07b"];
+      const crownColors = ["#fff8e8", "#f0e4cd", "#e6a97e"];
       const rankClasses = ["rank-1", "rank-2", "rank-3"];
 
       // 計算名次（分數與小數點後 2 位秒數相同就並列）
